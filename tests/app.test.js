@@ -134,4 +134,19 @@ describe('App main functionality', () => {
     expect(grid.children.length).toBe(1);
     expect(grid.children[0].querySelector('h2').textContent).toBe('19C27');
   });
+
+  it('finds PMX by exact name or hyphenated variation', () => {
+    const search = document.getElementById('steel-search');
+    const grid = document.getElementById('steel-grid');
+
+    search.value = 'PMX';
+    app.renderCards();
+    expect(grid.children.length).toBe(1);
+    expect(grid.children[0].querySelector('h2').textContent).toBe('PMX');
+
+    search.value = 'PM-X';
+    app.renderCards();
+    expect(grid.children.length).toBe(1);
+    expect(grid.children[0].querySelector('h2').textContent).toBe('PMX');
+  });
 });

@@ -982,6 +982,25 @@
     "details": "Ingot Metallurgy. A classic oil-hardening tool steel favored by custom makers and bushcrafters for its ease of sharpening and excellent fine edge, though it is highly susceptible to rust without care."
   },
   {
+    "id": "pmx",
+    "name": "PMX",
+    "tier": "Super Steel",
+    "toughness": 8,
+    "corrosion": 10,
+    "retention": 8,
+    "sharpening": 5,
+    "composition": {
+      "C": 1.15,
+      "Cr": 10.70,
+      "V": 3.90,
+      "Mo": 2.10,
+      "Nb": 2.00,
+      "Mn": 0.50,
+      "N": 0.13
+    },
+    "details": "Powder Metallurgy (also marketed as PM-X Gold) produced by CSCJ. Formulated with Vanadium and Niobium to produce an ultra-fine carbide structure, delivering an exceptional balance of high toughness, edge retention, and virtually rustproof corrosion resistance."
+  },
+  {
     "id": "rwl-34",
     "name": "RWL-34",
     "tier": "Premium",
