@@ -382,10 +382,37 @@ const renderCards = () => {
   document.getElementById('steel-count').innerText = `Total Steels: ${filtered.length}`;
 };
 
+const updateURL = (term) => {
+  try {
+    if (typeof window !== 'undefined' && window.location && window.history && window.location.protocol.startsWith('http')) {
+      const url = new URL(window.location.href);
+      if (term) {
+        url.searchParams.set('steel', term);
+      } else {
+        url.searchParams.delete('steel');
+        url.searchParams.delete('search');
+        url.searchParams.delete('q');
+      }
+      window.history.replaceState({}, '', url);
+    }
+  } catch {
+    // Ignore in unsupported environments
+  }
+};
+
 const handleEvents = () => {
   const searchInput = document.getElementById('steel-search');
   const clearButton = document.getElementById('clear-filter');
   const sortSelect = document.getElementById('sort-select');
+
+  // Check URL parameters for steel or search term
+  if (typeof window !== 'undefined' && window.location && window.location.search) {
+    const params = new URLSearchParams(window.location.search);
+    const initialSteel = params.get('steel') || params.get('search') || params.get('q');
+    if (initialSteel && !searchInput.value) {
+      searchInput.value = initialSteel;
+    }
+  }
 
   const toggleClearButton = () => {
     clearButton.style.display = searchInput.value ? 'flex' : 'none';
@@ -397,12 +424,14 @@ const handleEvents = () => {
   // event listeners
   searchInput.addEventListener('input', e => {
     toggleClearButton();
+    updateURL(e.target.value);
     renderCards(e.target.value);
   });
 
   clearButton.addEventListener('click', () => {
     searchInput.value = '';
     toggleClearButton();
+    updateURL('');
     searchInput.focus();
     renderCards();
   });

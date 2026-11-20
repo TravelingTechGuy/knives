@@ -149,4 +149,38 @@ describe('App main functionality', () => {
     expect(grid.children.length).toBe(1);
     expect(grid.children[0].querySelector('h2').textContent).toBe('PMX');
   });
+
+  it('populates search and filters cards from steel URL parameter', () => {
+    window.history.pushState({}, '', '/?steel=PMX');
+    app.handleEvents();
+    app.renderCards();
+
+    const search = document.getElementById('steel-search');
+    const clearBtn = document.getElementById('clear-filter');
+    const grid = document.getElementById('steel-grid');
+
+    expect(search.value).toBe('PMX');
+    expect(clearBtn.style.display).toBe('flex');
+    expect(grid.children.length).toBe(1);
+    expect(grid.children[0].querySelector('h2').textContent).toBe('PMX');
+
+    // Reset url for other tests
+    window.history.pushState({}, '', '/');
+  });
+
+  it('populates search from search query parameter alias', () => {
+    window.history.pushState({}, '', '/?search=MagnaCut');
+    app.handleEvents();
+    app.renderCards();
+
+    const search = document.getElementById('steel-search');
+    const grid = document.getElementById('steel-grid');
+
+    expect(search.value).toBe('MagnaCut');
+    expect(grid.children.length).toBeGreaterThan(0);
+    expect(grid.children[0].querySelector('h2').textContent).toContain('MagnaCut');
+
+    // Reset url for other tests
+    window.history.pushState({}, '', '/');
+  });
 });

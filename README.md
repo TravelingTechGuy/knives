@@ -30,6 +30,13 @@ You can combine multiple filters using commas:
 - `toughness > 7, corrosion > 8` - Must meet both conditions (AND logic)
 - `M390, toughness > 7` - Show M390 OR any steel with toughness > 7 (OR logic for name/tier, AND for attributes)
 
+### Direct Linking via URL Parameter
+You can directly link to or open the application filtered to a specific steel using the `steel` (or `search`) query parameter:
+- `http://localhost:8080/?steel=PMX`
+- `http://localhost:8080/?steel=MagnaCut`
+
+When the page loads with this parameter, the search box will automatically be populated with the steel name and the cards will be filtered immediately.
+
 ### Clear Filter
 - Click the × button that appears in the search box when text is entered to clear the filter and show all steels
 
