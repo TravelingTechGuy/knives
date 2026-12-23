@@ -442,6 +442,24 @@
     "details": "Crucible Particle Metallurgy (CPM) tool steel designed to provide maximum resistance to breakage and chipping. It approaches the impact toughness of S7 shock steel while maintaining wear resistance similar to D2."
   },
   {
+    "id": "cpm-4v",
+    "name": "CPM-4V",
+    "tier": "Premium",
+    "toughness": 8,
+    "corrosion": 3,
+    "retention": 8,
+    "sharpening": 4,
+    "composition": {
+      "C": 1.35,
+      "Cr": 5.00,
+      "V": 3.85,
+      "Mo": 2.95,
+      "Si": 0.80,
+      "Mn": 0.40
+    },
+    "details": "Crucible Particle Metallurgy (CPM) tool steel designed to bridge the gap between extreme toughness and high wear resistance. Compared to CPM-3V, it trades a bit of impact toughness for significantly higher edge retention and wear resistance."
+  },
+  {
     "id": "cpm-cruwear",
     "name": "CPM-CruWear",
     "tier": "Premium",

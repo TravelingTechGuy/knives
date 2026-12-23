@@ -193,4 +193,19 @@ describe('App main functionality', () => {
     expect(grid.children.length).toBe(1);
     expect(grid.children[0].querySelector('h2').textContent).toBe('S390');
   });
+
+  it('finds CPM-4V by exact name or variation with space', () => {
+    const search = document.getElementById('steel-search');
+    const grid = document.getElementById('steel-grid');
+
+    search.value = 'CPM-4V';
+    app.renderCards();
+    expect(grid.children.length).toBe(1);
+    expect(grid.children[0].querySelector('h2').textContent).toBe('CPM-4V');
+
+    search.value = 'CPM 4V';
+    app.renderCards();
+    expect(grid.children.length).toBe(1);
+    expect(grid.children[0].querySelector('h2').textContent).toBe('CPM-4V');
+  });
 });
