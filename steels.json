@@ -1019,6 +1019,24 @@
     "details": "Powder Metallurgy by Damasteel. Named after Bob Loveless, it is essentially a powder metallurgy version of ATS-34/154CM. It offers exceptional purity, takes a mirror polish easily, and provides a great balance of edge retention and corrosion resistance."
   },
   {
+    "id": "s390",
+    "name": "S390",
+    "tier": "Super Steel",
+    "toughness": 5,
+    "corrosion": 2,
+    "retention": 10,
+    "sharpening": 1,
+    "composition": {
+      "C": 1.64,
+      "Cr": 4.80,
+      "Mo": 2.00,
+      "V": 4.80,
+      "W": 10.40,
+      "Co": 8.00
+    },
+    "details": "Powder Metallurgy (Microclean) by Böhler. A cobalt-bearing high-speed tool steel capable of reaching 66–68 HRC, delivering extreme wear resistance and edge retention at the cost of low corrosion resistance and difficult sharpening."
+  },
+  {
     "id": "sg2",
     "name": "SG2 / R2",
     "tier": "Super Steel",

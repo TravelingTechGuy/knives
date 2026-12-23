@@ -183,4 +183,14 @@ describe('App main functionality', () => {
     // Reset url for other tests
     window.history.pushState({}, '', '/');
   });
+
+  it('finds S390 by search term', () => {
+    const search = document.getElementById('steel-search');
+    const grid = document.getElementById('steel-grid');
+
+    search.value = 'S390';
+    app.renderCards();
+    expect(grid.children.length).toBe(1);
+    expect(grid.children[0].querySelector('h2').textContent).toBe('S390');
+  });
 });
